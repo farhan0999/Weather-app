@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+  <div class="container">
+    <!-- Header with toggles -->
+    <header>
+      <h1>🌤 Weather App</h1>
+      <div class="header-controls">
+        <button id="geolocationBtn" title="Use my location">📍</button>
+        <button id="unitToggle" title="Switch °C/°F">°C / °F</button>
+        <button id="darkModeToggle" title="Toggle dark mode">🌙</button>
+      </div>
+    </header>
+
+    <!-- Search Section -->
+    <div class="search-box">
+      <input type="text" id="cityInput" placeholder="Enter city name..." autocomplete="off">
+      <button id="searchBtn">🔍 Search</button>
+      <div id="recentCities" class="recent-cities"></div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loading" class="loading" style="display: none;">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- Error Message -->
+    <div id="error" class="error" style="display: none;"></div>
+
+    <!-- Current Weather -->
+    <div id="weatherContainer" class="weather-container" style="display: none;">
+      <div class="weather-main">
+        <h2 id="cityName">--</h2>
+        <p id="localTime" class="local-time">--</p>
+        <div class="weather-icon-temp">
+          <img id="weatherIcon" src="" alt="Weather icon">
+          <span id="temperature">--</span>
+          <span id="unitSymbol">°C</span>
+        </div>
+        <p id="weatherDescription" class="description">--</p>
+      </div>
+      <div class="weather-details">
+        <div class="detail">
+          <span>💧 Humidity</span>
+          <span id="humidity">--%</span>
+        </div>
+        <div class="detail">
+          <span>🌬 Wind</span>
+          <span id="windSpeed">-- m/s</span>
+        </div>
+        <div class="detail">
+          <span>☁️ Condition</span>
+          <span id="condition">--</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5-Day Forecast -->
+    <div id="forecastContainer" class="forecast-container" style="display: none;">
+      <h3>5-Day Forecast</h3>
+      <div id="forecastDays" class="forecast-days"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
